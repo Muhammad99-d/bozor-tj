@@ -114,17 +114,17 @@ class WantedScreen extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              key: const Key('wanted_new_btn'),
-              onPressed: () => _openComposer(context),
-              icon: const Icon(Icons.campaign_outlined),
-              label: Text('${l10n.t('tab_wanted')}...'),
-            ),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.t('tab_wanted'), style: tt.headlineSmall),
+              const SizedBox(height: 4),
+              Text(l10n.t('wanted_title'), style: tt.bodySmall),
+            ],
           ),
         ),
         Expanded(
@@ -145,32 +145,48 @@ class WantedScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(req.title, style: tt.titleLarge),
+                          Text(req.title, style: tt.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
                           const SizedBox(height: 4),
                           Text(
-                            '${l10n.t('max_price')}: ${l10n.price(req.maxPriceTjs)} • ${l10n.t('city_${req.city}')}',
+                            '${l10n.t('max_price')} ${l10n.price(req.maxPriceTjs)}',
+                            style: tt.titleLarge,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${l10n.t('city_${req.city}')} • ${req.buyerName}',
                             style: tt.bodySmall,
                           ),
                           const SizedBox(height: 12),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(req.buyerName, style: tt.bodySmall),
-                              OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  minimumSize: const Size(48, 40),
-                                  shape: const StadiumBorder(),
-                                ),
-                                onPressed: () => onReplyToRequest(req),
-                                child: Text(l10n.t('message_btn')),
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: cs.surface,
+                                foregroundColor: cs.onSurface,
+                                elevation: 0,
+                                minimumSize: const Size(48, 48),
+                                shape: const StadiumBorder(),
                               ),
-                            ],
+                              onPressed: () => onReplyToRequest(req),
+                              child: Text(l10n.t('message_btn')),
+                            ),
                           ),
                         ],
                       ),
                     );
                   },
                 ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+          child: SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              key: const Key('wanted_new_btn'),
+              onPressed: () => _openComposer(context),
+              child: Text('${l10n.t('tab_wanted')}...'),
+            ),
+          ),
         ),
       ],
     );

@@ -216,24 +216,30 @@ class _ChatsScreenState extends State<ChatsScreen> {
                     if (scamRisk != null)
                       Container(
                         key: const Key('scam_shield_banner'),
-                        margin: const EdgeInsets.only(bottom: 10),
-                        padding: const EdgeInsets.all(10),
+                        width: double.infinity,
+                        margin: const EdgeInsets.only(bottom: 12),
+                        padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: cs.secondary.withValues(alpha: 0.12),
+                          color: cs.surface,
                           borderRadius: BorderRadius.circular(BozorSpacing.cardRadius),
+                          border: Border.all(color: cs.secondary, width: 1.5),
                         ),
-                        child: Row(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(Icons.shield_outlined, size: 18, color: cs.secondary),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                l.t('safety_tip'),
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                      color: cs.secondary,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                              ),
+                            Text(
+                              'Be careful',
+                              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    color: cs.secondary,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              l.t('safety_tip'),
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: cs.onSurface,
+                                  ),
                             ),
                           ],
                         ),

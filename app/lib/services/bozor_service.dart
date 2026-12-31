@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../core/config.dart';
@@ -98,5 +99,56 @@ class BozorService {
     if (_client != null && AppConfig.supabaseUrl.isNotEmpty) {
       await _client.from('listings').update({'status': status}).eq('id', id);
     }
+  }
+
+  /// Uploads a compressed listing photo to Supabase Storage (`listing-photos`)
+  /// and returns its public URL.
+  Future<String?> uploadListingPhoto(Uint8List bytes, String fileName) async {
+    if (_client == null) return null;
+    final path = 'uploads/${DateTime.now().millisecondsSinceEpoch}_$fileName';
+    await _client.storage.from('listing-photos').uploadBinary(
+          path,
+          bytes,
+          fileOptions: const FileOptions(contentType: 'image/jpeg', upsert: true),
+        );
+    return _client.storage.from('listing-photos').getPublicUrl(path);
+  }
+
+  /// Subscribes to live chat messages via Supabase Realtime.
+  RealtimeChannel? subscribeToMessages(
+    String conversationId,
+    void Function(ChatMessageModel msg) onMessage,
+  ) {
+    if (_client == null) return null;
+    return _client
+        .channel('messages:$conversationId')
+        .onPostgresChanges(
+          event: PostgresChangeEvent.insert,
+          schema: 'public',
+          table: 'messages',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'conversation_id',
+            value: conversationId,
+          ),
+          callback: (payload) {
+            final row = payload.newRecord;
+            onMessage(
+              ChatMessageModel(
+                id: row['id'].toString(),
+                listingId: conversationId,
+                listingTitle: '',
+                peerName: '',
+                senderId: row['sender_id'].toString(),
+                type: (row['msg_type'] ?? 'text').toString(),
+                body: (row['body'] ?? '').toString(),
+                offerAmountTjs: (row['offer_amount_tjs'] as num?)?.toInt(),
+                offerStatus: row['offer_status']?.toString(),
+                createdAt: DateTime.tryParse(row['created_at']?.toString() ?? '') ?? DateTime.now(),
+              ),
+            );
+          },
+        )
+        .subscribe();
   }
 }

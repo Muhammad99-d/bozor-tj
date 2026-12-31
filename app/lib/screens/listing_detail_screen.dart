@@ -260,39 +260,51 @@ class ListingDetailScreen extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
           child: Row(
             children: [
+              Expanded(
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: cs.surfaceContainerHighest,
+                    foregroundColor: cs.onSurface,
+                    elevation: 0,
+                    minimumSize: const Size(48, 48),
+                    shape: const StadiumBorder(),
+                  ),
+                  onPressed: () {
+                    if (currentUser == null) {
+                      onRequireLogin();
+                      return;
+                    }
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(phone ?? '')),
+                    );
+                  },
+                  child: Text(l10n.t('call_btn')),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: ElevatedButton(
+                  key: const Key('detail_offer_btn'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: cs.surfaceContainerHighest,
+                    foregroundColor: cs.onSurface,
+                    elevation: 0,
+                    minimumSize: const Size(48, 48),
+                    shape: const StadiumBorder(),
+                  ),
+                  onPressed: () => _promptOffer(context),
+                  child: Text(l10n.t('offer_btn'), maxLines: 1, overflow: TextOverflow.ellipsis),
+                ),
+              ),
+              const SizedBox(width: 8),
               Expanded(
                 child: FilledButton(
                   onPressed: onMessage,
                   child: Text(l10n.t('message_btn')),
                 ),
-              ),
-              const SizedBox(width: 8),
-              OutlinedButton(
-                key: const Key('detail_offer_btn'),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(48, 48),
-                  shape: const StadiumBorder(),
-                ),
-                onPressed: () => _promptOffer(context),
-                child: Text(l10n.t('offer_btn')),
-              ),
-              const SizedBox(width: 8),
-              IconButton.outlined(
-                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                onPressed: () {
-                  if (currentUser == null) {
-                    onRequireLogin();
-                    return;
-                  }
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(phone ?? '')),
-                  );
-                },
-                icon: const Icon(Icons.call_outlined),
-                tooltip: l10n.t('call_btn'),
               ),
             ],
           ),

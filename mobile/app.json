@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Bozor.tj",
+    "slug": "bozor-tj",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "bozortj",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tj.bozor.app"
+    },
+    "android": {
+      "package": "tj.bozor.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FF6B00"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
